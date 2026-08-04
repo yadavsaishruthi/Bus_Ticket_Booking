@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>My Tickets | SwiftBus</title>
+
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background-image:url('/images/c..jpg');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+.overlay{
+    min-height:100vh;
+    background:rgba(0,0,0,0.70);
+}
+
+/* Navbar */
+
+.navbar{
+    background:linear-gradient(90deg,#0f172a,#1e3a8a);
+}
+
+.navbar-brand{
+    font-size:26px;
+    font-weight:700;
+}
+
+/* Hero */
+
+.hero{
+    text-align:center;
+    color:white;
+    padding:40px 20px;
+}
+
+.hero h1{
+    font-size:48px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.hero p{
+    font-size:18px;
+    color:#e2e8f0;
+}
+
+/* Main Card */
+
+.ticket-card{
+    width:95%;
+    margin:auto;
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.35);
+}
+
+/* Stats */
+
+.stats{
+    margin-bottom:25px;
+}
+
+.stat-box{
+    background:#f8fafc;
+    border-radius:18px;
+    padding:20px;
+    text-align:center;
+    border-left:5px solid #2563eb;
+}
+
+.stat-box h4{
+    color:#2563eb;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+/* Table */
+
+.table{
+    overflow:hidden;
+    border-radius:15px;
+}
+
+.table thead{
+    background:linear-gradient(90deg,#2563eb,#06b6d4);
+    color:white;
+}
+
+.table th{
+    border:none;
+    text-align:center;
+    padding:15px;
+}
+
+.table td{
+    text-align:center;
+    vertical-align:middle;
+}
+
+.table tbody tr:hover{
+    background:#eff6ff;
+}
+
+/* Badges */
+
+.route-badge{
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:8px 12px;
+    border-radius:30px;
+    font-weight:600;
+}
+
+.ticket-badge{
+    background:#dcfce7;
+    color:#15803d;
+    padding:8px 12px;
+    border-radius:30px;
+    font-weight:600;
+}
+
+/* Buttons */
+
+.btn-cancel{
+    background:#dc2626;
+    border:none;
+    color:white;
+    border-radius:10px;
+}
+
+.btn-cancel:hover{
+    background:#b91c1c;
+    color:white;
+}
+
+.btn-book{
+    background:linear-gradient(90deg,#2563eb,#06b6d4);
+    color:white;
+    padding:12px 28px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:700;
+}
+
+.btn-book:hover{
+    color:white;
+    opacity:0.95;
+}
+
+/* Empty State */
+
+.empty-box{
+    text-align:center;
+    padding:40px;
+}
+
+.empty-box i{
+    font-size:60px;
+    color:#94a3b8;
+    margin-bottom:15px;
+}
+
+.empty-box h4{
+    color:#dc2626;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    color:white;
+    padding:20px;
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand" href="/">
+🚌 SwiftBus
+</a>
+
+<button class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navbarNav">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/searchBus">Book Ticket</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link active" href="/tickets">My Tickets</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/contact">Contact</a>
+</li>
+
+<li class="nav-item ms-2">
+<a class="btn btn-danger" href="/logout">
+<i class="fas fa-sign-out-alt"></i>
+Logout
+</a>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="overlay">
+
+<div class="hero">
+
+<h1>
+🎟 My Booked Tickets
+</h1>
+
+<p>
+Manage, view and track all your bus reservations in one place.
+</p>
+
+</div>
+
+<div class="ticket-card">
+
+<div class="row stats">
+
+<div class="col-md-4 mb-3">
+
+<div class="stat-box">
+
+<h4>
+<i class="fas fa-ticket-alt"></i>
+Tickets
+</h4>
+
+<p>Booked Reservations</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="stat-box">
+
+<h4>
+<i class="fas fa-bus"></i>
+Travel
+</h4>
+
+<p>Quick Journey Access</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="stat-box">
+
+<h4>
+<i class="fas fa-shield-halved"></i>
+Secure
+</h4>
+
+<p>Safe Ticket Management</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle">
+
+<thead>
+
+<tr>
+<th>Ticket ID</th>
+<th>Passenger</th>
+<th>Bus</th>
+<th>Route</th>
+<th>Email</th>
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:if="${#lists.isEmpty(tickets)}">
+
+<td colspan="7">
+
+<div class="empty-box">
+
+<i class="fas fa-ticket"></i>
+
+<h4>No Tickets Booked Yet</h4>
+
+<p class="text-muted">
+Search buses and book your first journey.
+</p>
+
+</div>
+
+</td>
+
+</tr>
+
+<tr th:each="t : ${tickets}">
+
+<td>
+
+<span class="ticket-badge"
+th:text="${t.ticketId}">
+</span>
+
+</td>
+
+<td th:text="${t.passengername}"></td>
+
+<td>
+
+<b th:text="${t.busName}"></b>
+
+<br>
+
+<small th:text="${t.busNumber}"></small>
+
+</td>
+
+<td>
+
+<span class="route-badge">
+
+<span th:text="${t.sourceStation}"></span>
+
+<i class="fas fa-arrow-right mx-1"></i>
+
+<span th:text="${t.destinationStation}"></span>
+
+</span>
+
+</td>
+
+<td th:text="${t.email}"></td>
+
+<td>
+
+<span class="badge bg-success">
+Confirmed
+</span>
+
+</td>
+
+
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="text-center mt-4">
+
+<a href="/searchBus" class="btn-book">
+
+<i class="fas fa-plus-circle"></i>
+Book New Ticket
+
+</a>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+© 2026 SwiftBus Reservation System | Safe • Reliable • Affordable Travel
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Fleet Management | SmartBus Reservation System</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f1f5f9;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Navbar */
+
+.navbar{
+    background:linear-gradient(90deg,#0f172a,#1e3a8a);
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.navbar-brand{
+    font-size:24px;
+    font-weight:700;
+}
+
+/* Header */
+
+.page-header{
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    color:white;
+    border-radius:20px;
+    padding:35px;
+    margin-top:25px;
+    margin-bottom:25px;
+    box-shadow:0 10px 30px rgba(37,99,235,0.25);
+}
+
+.page-header h1{
+    font-weight:700;
+}
+
+/* Stats */
+
+.stat-card{
+    background:white;
+    border:none;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+}
+
+.stat-card i{
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+.stat-card h3{
+    color:#2563eb;
+    font-weight:700;
+}
+
+/* Main Card */
+
+.main-card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Table */
+
+.table{
+    overflow:hidden;
+    border-radius:15px;
+}
+
+.table thead{
+    background:linear-gradient(90deg,#2563eb,#06b6d4);
+    color:white;
+}
+
+.table th{
+    border:none;
+    text-align:center;
+    padding:15px;
+}
+
+.table td{
+    text-align:center;
+    vertical-align:middle;
+    padding:15px;
+}
+
+/* Badges */
+
+.route-badge{
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:8px 12px;
+    border-radius:30px;
+    font-weight:600;
+}
+
+.seat-badge{
+    background:#dcfce7;
+    color:#15803d;
+    padding:8px 12px;
+    border-radius:30px;
+    font-weight:600;
+}
+
+/* Buttons */
+
+.btn-delete{
+    background:#ef4444;
+    border:none;
+    color:white;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.btn-delete:hover{
+    background:#dc2626;
+    color:white;
+}
+
+.btn-dashboard{
+    background:#2563eb;
+    border:none;
+    color:white;
+    border-radius:10px;
+    font-weight:600;
+}
+
+.btn-dashboard:hover{
+    background:#1d4ed8;
+    color:white;
+}
+
+/* Footer */
+
+.footer{
+    text-align:center;
+    color:#64748b;
+    margin-top:25px;
+    padding-bottom:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand">
+<i class="fas fa-bus"></i> SmartBus Admin
+</a>
+
+<div>
+
+<a href="/addBus" class="btn btn-light me-2">
+<i class="fas fa-plus"></i> Add Bus
+</a>
+
+<a href="/admin" class="btn btn-warning">
+<i class="fas fa-chart-line"></i> Dashboard
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<!-- Header -->
+
+<div class="page-header">
+
+<h1>
+<i class="fas fa-road"></i>
+Fleet Management
+</h1>
+
+<p class="mb-0">
+Manage buses, routes, schedules and seat availability.
+</p>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="row mb-4">
+
+<div class="col-md-4 mb-3">
+
+<div class="stat-card">
+<i class="fas fa-bus text-primary"></i>
+<h3 th:text="${#lists.size(buses)}">0</h3>
+<p>Total Buses</p>
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="stat-card">
+<i class="fas fa-route text-success"></i>
+<h3>Active</h3>
+<p>Route Network</p>
+</div>
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<div class="stat-card">
+<i class="fas fa-users text-danger"></i>
+<h3>Ready</h3>
+<p>Passenger Service</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- Table Card -->
+
+<div class="main-card">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<h3 class="text-primary fw-bold">
+<i class="fas fa-list"></i>
+Available Buses
+</h3>
+
+<input type="text"
+class="form-control"
+placeholder="Search Bus..."
+style="max-width:300px;">
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle">
+
+<thead>
+
+<tr>
+
+<th>Bus Number</th>
+<th>Bus Name</th>
+<th>Route</th>
+<th>Departure</th>
+<th>Arrival</th>
+<th>Fare</th>
+<th>Seats</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr th:if="${#lists.isEmpty(buses)}">
+
+<td colspan="8">
+
+<div class="py-4">
+
+<h4 class="text-danger">
+🚫 No Buses Available
+</h4>
+
+<p class="text-muted">
+Please add buses to start operations.
+</p>
+
+</div>
+
+</td>
+
+</tr>
+
+<tr th:each="bus : ${buses}">
+
+<td th:text="${bus.busNumber}"></td>
+
+<td class="fw-semibold"
+    th:text="${bus.busName}">
+</td>
+
+<td>
+
+<span class="route-badge">
+
+<span th:text="${bus.source}"></span>
+
+<i class="fas fa-arrow-right mx-1"></i>
+
+<span th:text="${bus.destination}"></span>
+
+</span>
+
+</td>
+
+<td th:text="${bus.departureTime}"></td>
+
+<td th:text="${bus.arrivalTime}"></td>
+
+<td>
+
+₹ <span th:text="${bus.fare}"></span>
+
+</td>
+
+<td>
+
+<span class="seat-badge">
+
+<span th:text="${bus.seats}"></span>
+
+Seats
+
+</span>
+
+</td>
+
+<td>
+
+<a th:href="@{/deleteBus/{id}(id=${bus.id})}"
+class="btn btn-delete btn-sm">
+
+<i class="fas fa-trash"></i>
+Delete
+
+</a>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="mt-4">
+
+<a href="/admin"
+class="btn btn-dashboard">
+
+<i class="fas fa-arrow-left"></i>
+Back to Dashboard
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+© 2026 SmartBus Reservation System | Fleet Management Module
+</div>
+
+</body>
+</html>
